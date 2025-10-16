@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="https://page.gensparksite.com/v1/base64_upload/b12f5870654d8f0d2849b96fdb25cab2" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Nova Titan Sports - AI Predictions & Betting Widget</title>
     
     <!-- Meta Tags for SEO -->
@@ -29,12 +29,18 @@
         box-sizing: border-box;
       }
       
+      html {
+        font-size: 14px;
+      }
+      
       body {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
         background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
         color: #e2e8f0;
         min-height: 100vh;
         overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
       }
       
       .loading-container {
@@ -130,6 +136,68 @@
         from { opacity: 0; transform: translateY(20px); }
         to { opacity: 1; transform: translateY(0); }
       }
+
+      /* Mobile optimizations */
+      .loading-container {
+        padding: 20px;
+      }
+      
+      .loading-spinner {
+        width: 48px;
+        height: 48px;
+        border-width: 2px;
+      }
+      
+      .loading-text {
+        font-size: 16px;
+      }
+      
+      .loading-subtext {
+        font-size: 12px;
+        max-width: 300px;
+        padding: 0 10px;
+      }
+
+      /* Tablet and Desktop Media Queries */
+      @media (min-width: 768px) {
+        html {
+          font-size: 16px;
+        }
+        
+        .loading-spinner {
+          width: 64px;
+          height: 64px;
+          border-width: 3px;
+        }
+        
+        .loading-text {
+          font-size: 18px;
+        }
+        
+        .loading-subtext {
+          font-size: 14px;
+          max-width: 400px;
+          padding: 0;
+        }
+      }
+
+      /* Safe area insets for devices with notches */
+      @supports (padding: max(0px)) {
+        body {
+          padding-left: env(safe-area-inset-left);
+          padding-right: env(safe-area-inset-right);
+        }
+      }
+
+      /* Hide scrollbars for mobile optimization */
+      ::-webkit-scrollbar {
+        display: none;
+      }
+      
+      * {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
     </style>
   </head>
   <body>
@@ -179,7 +247,7 @@
       window.NOVA_TITAN_API_KEY = 'your_api_key_here';
     </script>
     
-    <!-- Production React Bundle -->
-    <script type="module" crossorigin src="./assets/index.js"></script>
+    <!-- Mobile Optimized React Bundle -->
+    <script type="module" crossorigin src="./assets/index-mobile-fixed.js"></script>
   </body>
 </html>
